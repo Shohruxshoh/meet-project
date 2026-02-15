@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  meetai:
+    build: .
+    container_name: meetai
+    ports:
+      - "8443:8443"
+    volumes:
+      - meetai-certs:/app/certs
+    restart: unless-stopped
+    environment:
+      - CERT_DIR=/app/certs
+
+volumes:
+  meetai-certs:
